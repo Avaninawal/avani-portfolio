@@ -1,0 +1,405 @@
+/* ---------- Book frame ---------- */
+.book {
+  --ratio: 1.6;
+  position: relative;
+  /* Two equal pages. Width is limited by the screen width or by the available height. */
+  width: min(
+    calc(100vw - 80px),
+    calc((100svh - var(--chrome-top) - var(--chrome-bottom) - 34px) * var(--ratio)),
+    1640px
+  );
+  aspect-ratio: var(--ratio);
+}
+
+.book--single {
+  --ratio: 0.66;
+  width: min(
+    calc(100vw - 28px),
+    calc((100svh - var(--chrome-top) - var(--chrome-bottom) - 20px) * var(--ratio)),
+    560px
+  );
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- Hard-cover boards behind the pages ---------- */
+.board {
+  position: absolute;
+  top: -2.4%;
+  bottom: -2.4%;
+  background: linear-gradient(160deg, var(--leather-1), var(--leather-2) 70%);
+  box-shadow:
+    inset 0 0 0 1px rgba(196, 160, 106, 0.35),
+    0 50px 80px -30px rgba(0, 0, 0, 0.85);
+}
+
+.board--l {
+  left: -1.5%;
+  width: 51.5%;
+  transform-origin: right center;
+  border-radius: 12px 2px 2px 12px;
+}
+
+.board--r {
+  left: 50%;
+  width: 51.5%;
+  transform-origin: left center;
+  border-radius: 2px 12px 12px 2px;
+}
+
+.book--single .board--l {
+  display: none;
+}
+
+.book--single .board--r {
+  left: -3%;
+  width: 106%;
+  border-radius: 8px;
+}
+
+/* ---------- Leaves ---------- */
+.leaves {
+  position: absolute;
+  inset: 0;
+  perspective: 2800px;
+  perspective-origin: 50% 45%;
+}
+
+.leaf {
+  --p: 0;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+.book--single .leaf {
+  left: 0;
+  width: 100%;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background:
+    radial-gradient(rgba(90, 70, 40, 0.05) 1px, transparent 1px) 0 0 / 4px 4px,
+    linear-gradient(var(--paper), var(--paper-2));
+}
+
+.face--front {
+  border-radius: 0 3px 3px 0;
+}
+
+.face--back {
+  transform: rotateY(180deg);
+  border-radius: 3px 0 0 3px;
+}
+
+/* Gutter: pages darken where they curve into the spine. */
+.face::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 11%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.face--front::before {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(43, 34, 25, 0.24),
+    rgba(43, 34, 25, 0.06) 45%,
+    transparent
+  );
+}
+
+.face--back::before {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(43, 34, 25, 0.24),
+    rgba(43, 34, 25, 0.06) 45%,
+    transparent
+  );
+}
+
+.book--single .face::before {
+  display: none;
+}
+
+/* ---------- Page curl: strips that stand in for a leaf while it turns ---------- */
+.leaf.is-curling > .face {
+  visibility: hidden;
+}
+
+.curl,
+.curl__strip {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.curl {
+  inset: 0;
+}
+
+.curl__strip {
+  top: 0;
+}
+
+.curl__side {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.curl__side--back {
+  transform: rotateY(180deg);
+}
+
+/* The clone fills a page-sized box that is slid so each strip shows its own slice. */
+.curl__page {
+  position: absolute;
+  top: 0;
+}
+
+.curl .face {
+  /* Plain paper while in the air: the fine dot texture shimmers on tilted strips. */
+  background: linear-gradient(var(--paper), var(--paper-2));
+  transform: none;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+}
+
+/* Strips that tilt away from the light darken a little, which makes the curve read. */
+.curl__side::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 14, 6, calc(var(--b0, 0) * 0.26)),
+    rgba(20, 14, 6, calc(var(--b1, 0) * 0.26))
+  );
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* Shading that follows the turn: set from --p by the flip animation. */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.face--front .shade {
+  background: linear-gradient(90deg, rgba(20, 14, 6, 0.75), rgba(20, 14, 6, 0) 92%);
+  opacity: calc(var(--p) * 1.15);
+}
+
+.face--back .shade {
+  background: linear-gradient(270deg, rgba(20, 14, 6, 0.75), rgba(20, 14, 6, 0) 92%);
+  opacity: calc((1 - var(--p)) * 1.15);
+}
+
+/* Shadow cast on the page underneath while a leaf is in the air. */
+.cast {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.cast--r {
+  left: 50%;
+  background: linear-gradient(90deg, rgba(10, 6, 2, 0.6), transparent 75%);
+}
+
+.cast--l {
+  left: 0;
+  background: linear-gradient(270deg, rgba(10, 6, 2, 0.6), transparent 75%);
+}
+
+.book--single .cast {
+  display: none;
+}
+
+.folio {
+  position: absolute;
+  bottom: 3.8cqh;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 2.3cqw;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  z-index: 1;
+}
+
+.book--single .folio {
+  font-size: 4cqw;
+}
+
+/* ---------- Covers ---------- */
+.face--cover {
+  background: linear-gradient(160deg, var(--leather-1), var(--leather-2) 70%);
+  color: var(--gold);
+}
+
+/* Same corner radius as the paper pages, so the sheet under a cover never peeks out of its
+   corners. The rounded hard-cover look comes from the board behind. */
+.face--cover.face--front {
+  border-radius: 0 3px 3px 0;
+}
+
+.face--cover.face--back {
+  border-radius: 3px 0 0 3px;
+}
+
+/* No spine-shading strip on the covers: it floated against the board edge. */
+.face.face--cover::before {
+  display: none;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.cover--back {
+  cursor: default;
+}
+
+.cover::before,
+.cover::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.cover::before {
+  inset: 5cqw 5cqw 5cqw 7cqw;
+  border: 1px solid rgba(196, 160, 106, 0.5);
+}
+
+.cover::after {
+  inset: 6.6cqw 6.6cqw 6.6cqw 8.6cqw;
+  border: 1px solid rgba(196, 160, 106, 0.22);
+}
+
+.cover__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4cqh;
+  text-align: center;
+  padding: 0 10cqw 0 12cqw;
+}
+
+.cover__seal {
+  width: 26cqw;
+  height: 26cqw;
+  color: var(--gold);
+}
+
+.cover__name {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 6.9cqw;
+  line-height: 1.05;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cover__sub {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 4cqw;
+  color: #eadfc6;
+}
+
+.cover__role,
+.cover__vol {
+  margin: 0;
+  font-size: 2cqw;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #cdbf9f;
+  line-height: 1.9;
+}
+
+.cover__vol {
+  color: var(--gold-soft);
+  font-size: 1.7cqw;
+}
+
+/* ---------- Page edges (mouse shortcut to turn) ---------- */
+.edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6%;
+  z-index: 300;
+  transition: background 0.3s ease;
+}
+
+.edge--l {
+  left: 0;
+}
+
+.edge--r {
+  right: 0;
+}
+
+.edge--l:hover {
+  background: linear-gradient(90deg, rgba(43, 34, 25, 0.1), transparent);
+}
+
+.edge--r:hover {
+  background: linear-gradient(270deg, rgba(43, 34, 25, 0.1), transparent);
+}
+
+.edge--cover {
+  width: 50%;
+  right: 0;
+}
+
+.edge--cover:hover {
+  background: none;
+}
+
+.book--single .edge {
+  width: 14%;
+}
+
+.book--single .edge--cover {
+  width: 100%;
+}

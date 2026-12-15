@@ -1,0 +1,21 @@
+:root {
+  --night: #0e1915;
+  --night-2: #16261f;
+  --leather-1: #21392f;
+  --leather-2: #132219;
+  --gold: #c4a06a;
+  --gold-soft: #8f7447;
+  --paper: #f4e9cf;
+  --paper-2: #ecdfc2;
+  --ink: #2b2219;
+  --ink-soft: #3a2f24;
+  --muted: #6b5b47;
+  --rule: rgba(43, 34, 25, 0.18);
+
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --script: 'Caveat', 'Segoe Script', cursive;
+
+  --chrome-top: 64px;
+  --chrome-bottom: 76px;
+}
