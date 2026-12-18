@@ -4,12 +4,13 @@ import { Heading, Job, Kicker, Page, Rule, Tags } from '../ui/PageParts.jsx'
 
 export function IntroPage() {
   return (
-    <Page scale={1.16}>
+    <Page scale={1.05}>
       <Kicker>01 / Introduction</Kicker>
       <Heading>Hello, I’m Avani.</Heading>
       <Rule />
-      <p className="lede">{intro.lede}</p>
+      <p className="body">{intro.lede}</p>
       <p className="body">{intro.body}</p>
+      <p className="body">{intro.closing}</p>
       <ul className="facts">
         {intro.facts.map((f) => (
           <li key={f}>{f}</li>

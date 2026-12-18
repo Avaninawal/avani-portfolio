@@ -106,6 +106,10 @@
   text-align: center;
 }
 
+.book--single .page--opener {
+  justify-content: safe center;
+}
+
 .opener__no {
   margin: 0;
   font-size: 0.72em;
@@ -415,6 +419,12 @@
   min-height: 0;
   padding: 0.9em 0 0.5em;
   border-top: 1px solid var(--rule);
+}
+
+/* On phones, let each case grow with its text and scroll instead of sharing a fixed height. */
+.book--single .page--cases .case {
+  flex: none;
+  min-height: auto;
 }
 
 .case:first-child {

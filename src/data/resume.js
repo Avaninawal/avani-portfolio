@@ -63,10 +63,11 @@ export const chapters = [
 ]
 
 export const intro = {
-  lede: 'I’m an AI Engineer who turns ideas into intelligent applications. My work runs from Generative AI and agentic systems to backend APIs, with a long-standing background in immersive AR/VR and game development.',
-  body: 'Four years of building: multi-agent platforms in Python, FastAPI and LangGraph, retrieval pipelines that turn messy documents into searchable knowledge, and VR experiences in Unity and Unreal.',
+  lede: "I'm an AI Engineer passionate about building intelligent applications that turn complex ideas into practical solutions. My work spans Generative AI, agentic systems, backend engineering, and intelligent data pipelines, backed by a foundation in immersive AR/VR development.",
+  body: "With 4+ years of experience, I've worked across the technology stack — building multi-agent applications using Python, FastAPI, LangChain LangGraph, developing RAG pipelines that transform unstructured documents into actionable knowledge, and creating immersive experiences with Unity and Unreal Engine.",
+  closing: 'I enjoy exploring emerging technologies, solving challenging problems, and bringing ideas to life through engineering.',
   facts: ['Hyderabad, India', 'AI Engineer', '4+ years in technology'],
-  note: 'Always curious. Always learning.',
+  note: 'Building Intelligent Systems, One Idea at a Time',
 }
 
 export const education = {
@@ -85,6 +86,13 @@ export const education = {
     },
   ],
   continuing: [
+    {
+      title: 'Gen AI & Agentic Systems',
+      when: 'Self-directed',
+      lines: [
+        'Completed 6 courses and 2 Claude certifications, covering Generative AI, LLMs, prompt engineering, and agentic AI.',
+      ],
+    },
     {
       title: 'AWS Cloud Practitioner',
       when: '2022',
@@ -245,7 +253,7 @@ export const beyond = [
   },
 ]
 
-const resumeFile = 'Avani_Nawal_AIEngineer_Resume.pdf'
+const resumeFile = 'Avani_Nawal_FullStack_AI_Engineer_Resume.pdf'
 
 export const contactRows = [
   { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, arrow: '→' },
